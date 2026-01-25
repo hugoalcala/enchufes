@@ -1,5 +1,8 @@
 import MapDisplay from './components/Map/Mapa.tsx';
+import Estadisticas from './components/Estadisticas.tsx';
+import Notificaciones from './components/Notificaciones.tsx';
 import './App.css';
+import './components.css';
 
 function App() {
   return (
@@ -30,14 +33,10 @@ function App() {
 
       {/* Panel Derecho: Resumen de Energía */}
       <aside className="stats-panel">
-        <h3>Resumen de Energía</h3>
-        <div className="stat-card">
-          <span>Consumo Total</span>
-          <strong>482.5 kWh</strong>
-        </div>
-        <div className="stat-card">
-          <span>CO2 Ahorrado</span>
-          <strong>1,204 kg</strong>
+        <Estadisticas />
+        
+        <div style={{ marginTop: '2rem' }}>
+          <Notificaciones />
         </div>
       </aside>
     </div>
