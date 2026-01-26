@@ -17,28 +17,28 @@ const Estadisticas: React.FC<EstadisticasProps> = ({
     {
       title: "Consumo Total",
       value: consumoTotal,
-      icon: "⚡",
+      icon: "",
       color: "var(--primary-color)",
       background: "var(--primary-light)"
     },
     {
       title: "CO2 Ahorrado",
       value: co2Ahorrado,
-      icon: "🌱", 
+      icon: "", 
       color: "var(--primary-color)",
       background: "var(--primary-light)"
     },
     {
       title: "Cargadores Activos",
       value: cargadoresActivos.toString(),
-      icon: "🔋",
+      icon: "",
       color: "var(--secondary-color)",
       background: "rgba(59, 130, 246, 0.1)"
     },
     {
       title: "Sesiones Hoy",
       value: sesionesHoy.toString(),
-      icon: "📊",
+      icon: "",
       color: "var(--accent-color)",
       background: "rgba(245, 158, 11, 0.1)"
     }

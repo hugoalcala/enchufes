@@ -187,7 +187,7 @@ const MapaInteractivo: React.FC<MapaProps> = ({ onReservar }) => {
                     display: 'block',
                     lineHeight: '1.2'
                   }}>
-                    ⚡ {cargador.nombre}
+                    {cargador.nombre}
                   </strong>
                 </div>
                 
@@ -206,14 +206,14 @@ const MapaInteractivo: React.FC<MapaProps> = ({ onReservar }) => {
                     fontWeight: 'bold',
                     color: 'var(--text-primary)'
                   }}>
-                    🔌 {cargador.potencia}
+                    {cargador.potencia}
                   </span>
                   <span style={{ 
                     fontSize: '0.9rem',
                     color: cargador.disponible ? 'var(--primary-color)' : 'var(--danger-color)',
                     fontWeight: 'bold'
                   }}>
-                    {cargador.disponible ? '✅ Disponible' : '❌ Ocupado'}
+                    {cargador.disponible ? 'Disponible' : 'Ocupado'}
                   </span>
                 </div>
 
@@ -260,7 +260,7 @@ const MapaInteractivo: React.FC<MapaProps> = ({ onReservar }) => {
                     }
                   }}
                 >
-                  {cargador.disponible ? '📅 Reservar Ahora' : '🚫 No Disponible'}
+                  {cargador.disponible ? 'Reservar Ahora' : 'No Disponible'}
                 </button>
               </div>
             </Popup>
@@ -273,7 +273,7 @@ const MapaInteractivo: React.FC<MapaProps> = ({ onReservar }) => {
         <div className="modal-overlay">
           <div className="modal-content">
             <div className="modal-header">
-              <h3>🔌 Reservar Cargador</h3>
+              <h3>Reservar Cargador</h3>
               <button 
                 className="close-button"
                 onClick={cerrarReserva}
@@ -283,7 +283,7 @@ const MapaInteractivo: React.FC<MapaProps> = ({ onReservar }) => {
             </div>
             
             <div className="selected-charger-info">
-              <h4>📍 {cargadorSeleccionado.nombre}</h4>
+              <h4>{cargadorSeleccionado.nombre}</h4>
               <div className="charger-specs">
                 <span>⚡ {cargadorSeleccionado.potencia}</span>
                 <span>🔌 {cargadorSeleccionado.tipo}</span>

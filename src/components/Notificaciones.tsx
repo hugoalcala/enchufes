@@ -55,9 +55,9 @@ const Notificaciones: React.FC = () => {
 
   const getIcono = (tipo: string) => {
     switch (tipo) {
-      case 'success': return '✅';
+      case 'success': return '';
       case 'warning': return '⚠️';
-      case 'error': return '❌';
+      case 'error': return '';
       default: return 'ℹ️';
     }
   };

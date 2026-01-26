@@ -64,8 +64,8 @@ const Vehiculos: React.FC = () => {
 
   const getEstadoIcon = (estado: string) => {
     switch (estado) {
-      case 'cargando': return '🔋';
-      case 'completo': return '✅';
+      case 'cargando': return 'CARGANDO';
+      case 'completo': return 'COMPLETO';
       case 'desconectado': return '⏸️';
       default: return '❓';
     }

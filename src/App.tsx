@@ -20,7 +20,7 @@ function App() {
 
   const handleViewChange = (view: ViewType) => {
     setActiveView(view);
-    setMobileMenuOpen(false); // Cerrar menú en móvil después de seleccionar
+    setMobileMenuOpen(false);
   };
 
   const renderMainContent = () => {
@@ -33,7 +33,7 @@ function App() {
         return (
           <div className="estadisticas-view">
             <div className="view-header">
-              <h2>📈 Estadísticas Detalladas</h2>
+              <h2>Estadísticas Detalladas</h2>
               <p>Análisis completo del sistema de carga</p>
             </div>
             <Estadisticas />
@@ -64,32 +64,33 @@ function App() {
 
         {/* Barra Lateral Izquierda */}
         <aside className={`sidebar ${mobileMenuOpen ? 'mobile-open' : ''}`}>
-          <div className="logo">⚡ VoltFleet</div>
+          <div className="logo">VoltFleet</div>
+          
           <nav>
             <ul>
               <li 
                 className={activeView === 'mapa' ? 'active' : ''}
                 onClick={() => handleViewChange('mapa')}
               >
-                📍 Mapa en vivo
+                Mapa en vivo
               </li>
               <li 
                 className={activeView === 'dashboard' ? 'active' : ''}
                 onClick={() => handleViewChange('dashboard')}
               >
-                📈 Dashboard
+                Dashboard
               </li>
               <li 
                 className={activeView === 'vehiculos' ? 'active' : ''}
                 onClick={() => handleViewChange('vehiculos')}
               >
-                🚗 Vehículos
+                Vehículos
               </li>
               <li 
                 className={activeView === 'estadisticas' ? 'active' : ''}
                 onClick={() => handleViewChange('estadisticas')}
               >
-                📈 Estadísticas
+                Estadísticas
               </li>
             </ul>
           </nav>

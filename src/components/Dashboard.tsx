@@ -5,14 +5,14 @@ const Dashboard: React.FC = () => {
   return (
     <div className="dashboard-view">
       <div className="dashboard-header">
-        <h2>📊 Dashboard Principal</h2>
+        <h2>Dashboard Principal</h2>
         <p>Vista general del sistema de carga</p>
       </div>
       
       <div className="dashboard-grid">
         <div className="dashboard-card">
           <div className="card-header">
-            <h3>⚡ Actividad en Tiempo Real</h3>
+            <h3>Actividad en Tiempo Real</h3>
           </div>
           <div className="card-content">
             <div className="realtime-stats">
@@ -34,7 +34,7 @@ const Dashboard: React.FC = () => {
         
         <div className="dashboard-card">
           <div className="card-header">
-            <h3>🔋 Estado de Cargadores</h3>
+            <h3>Estado de Cargadores</h3>
           </div>
           <div className="card-content">
             <div className="charger-status">
