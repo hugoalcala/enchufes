@@ -4,10 +4,11 @@ import Dashboard from './components/Dashboard.tsx';
 import Vehiculos from './components/Vehiculos.tsx';
 import Estadisticas from './components/Estadisticas.tsx';
 import Notificaciones from './components/Notificaciones.tsx';
+import Reservar from './components/Reservar.tsx';
 import './App.css';
 import './components.css';
 
-type ViewType = 'mapa' | 'dashboard' | 'vehiculos' | 'estadisticas';
+type ViewType = 'mapa' | 'dashboard' | 'vehiculos' | 'estadisticas' | 'reservas';
 
 function App() {
   const [activeView, setActiveView] = useState<ViewType>('mapa');
@@ -22,12 +23,14 @@ function App() {
         return (
           <div className="estadisticas-view">
             <div className="view-header">
-              <h2>📊 Estadísticas Detalladas</h2>
+              <h2>📈 Estadísticas Detalladas</h2>
               <p>Análisis completo del sistema de carga</p>
             </div>
             <Estadisticas />
           </div>
         );
+      case 'reservas':
+        return <Reservar />;
       case 'mapa':
       default:
         return (
@@ -40,7 +43,7 @@ function App() {
 
   return (
     <div className="dashboard-container">
-      {/* Barra Lateral Izquierda (Mockup: VoltFleet) */}
+      {/* Barra Lateral Izquierda */}
       <aside className="sidebar">
         <div className="logo">⚡ VoltFleet</div>
         <nav>
@@ -55,7 +58,7 @@ function App() {
               className={activeView === 'dashboard' ? 'active' : ''}
               onClick={() => setActiveView('dashboard')}
             >
-              📊 Dashboard
+              📈 Dashboard
             </li>
             <li 
               className={activeView === 'vehiculos' ? 'active' : ''}
@@ -69,6 +72,12 @@ function App() {
             >
               📈 Estadísticas
             </li>
+            <li 
+              className={activeView === 'reservas' ? 'active' : ''}
+              onClick={() => setActiveView('reservas')}
+            >
+              📅 Reservas
+            </li>
           </ul>
         </nav>
       </aside>
@@ -76,14 +85,14 @@ function App() {
       <main className="main-content">
         <header className="top-bar">
           <div className="admin-info">
-            👤 Admin Console • {activeView.charAt(0).toUpperCase() + activeView.slice(1)}
+            👤 Admin Console • Mapa
           </div>
         </header>
         
         {renderMainContent()}
       </main>
 
-      {/* Panel Derecho: Notificaciones */}
+      {/* Panel Derecho */}
       <aside className="stats-panel">
         <Notificaciones />
       </aside>

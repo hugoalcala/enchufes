@@ -1,6 +1,7 @@
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import { useEffect, useState } from 'react';
+import CuestionarioReserva from '../CuestionarioReserva.tsx';
 import './Mapa.css';
 
 // Interfaz para definir la estructura de un cargador
@@ -9,12 +10,42 @@ interface Cargador {
   nombre: string;
   posicion: [number, number];
   potencia: string;
+  tipo: string;
+  disponible: boolean;
+}
+
+interface Reserva {
+  vehiculoPlaca: string;
+  propietario: string;
+  fecha: string;
+  hora: string;
+  duracion: number;
 }
 
 const Mapa = () => {
   const [puntos, setPuntos] = useState<Cargador[]>([]);
   const [loading, setLoading] = useState(true);
+  const [mostrarReservaModal, setMostrarReservaModal] = useState(false);
+  const [cargadorSeleccionado, setCargadorSeleccionado] = useState<Cargador | null>(null);
+  const [reservaData, setReservaData] = useState<Reserva>({
+    vehiculoPlaca: '',
+    propietario: '',
+    fecha: '',
+    hora: '',
+    duracion: 1
+  });
+  
   const centroValencia: [number, number] = [39.4697, -0.3774];
+
+  const handleReservar = (cargador: Cargador) => {
+    setCargadorSeleccionado(cargador);
+    setMostrarReservaModal(true);
+  };
+
+  const handleCloseModal = () => {
+    setMostrarReservaModal(false);
+    setCargadorSeleccionado(null);
+  };
 
   useEffect(() => {
     setLoading(true);
@@ -198,16 +229,47 @@ const Mapa = () => {
                   <span style={{ 
                     fontSize: '0.8rem',
                     color: 'var(--primary-dark)',
-                    fontWeight: '600'
+                    fontWeight: '600',
+                    display: 'block',
+                    marginBottom: '0.5rem'
                   }}>
                     📍 Estación #{index + 1} • ID: {p.id}
                   </span>
+                  <button 
+                    onClick={() => handleReservar(p)}
+                    style={{
+                      backgroundColor: 'var(--primary-color)',
+                      color: 'white',
+                      border: 'none',
+                      padding: '0.5rem 1rem',
+                      borderRadius: '6px',
+                      fontWeight: '600',
+                      cursor: 'pointer',
+                      fontSize: '0.9rem'
+                    }}
+                    onMouseOver={(e) => e.target.style.backgroundColor = '#059669'}
+                    onMouseOut={(e) => e.target.style.backgroundColor = 'var(--primary-color)'}
+                  >
+                    📅 Reservar ahora
+                  </button>
                 </div>
               </div>
             </Popup>
           </Marker>
         ))}
       </MapContainer>
+      
+      {mostrarReservaModal && cargadorSeleccionado && (
+        <CuestionarioReserva 
+          onClose={handleCloseModal} 
+          chargerData={{
+            id: cargadorSeleccionado.id,
+            name: cargadorSeleccionado.nombre,
+            power: cargadorSeleccionado.potencia,
+            location: cargadorSeleccionado.posicion
+          }}
+        />
+      )}
     </div>
   );
 };

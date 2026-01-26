@@ -131,3 +131,29 @@
   transform: scale(1.1);
   box-shadow: var(--shadow-lg);
 }
+
+/* Reserve Button in Popup */
+.popup-reserve-btn {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s ease;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.popup-reserve-btn:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.popup-reserve-btn:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
