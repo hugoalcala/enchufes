@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useReservas } from '../context/ReservasContext.tsx';
 
 interface ChargerData {
   id: string;
@@ -13,6 +14,7 @@ interface CuestionarioReservaProps {
 }
 
 const CuestionarioReserva: React.FC<CuestionarioReservaProps> = ({ onClose, chargerData }) => {
+  const { agregarReserva } = useReservas();
   const [paso, setPaso] = useState(1);
   const [datosReserva, setDatosReserva] = useState({
     // Paso 1: Información Personal
@@ -55,16 +57,28 @@ const CuestionarioReserva: React.FC<CuestionarioReservaProps> = ({ onClose, char
   };
 
   const confirmarReserva = () => {
-    alert(`🎉 ¡Reserva Confirmada!
+    // Calcular costo total
+    const costoBase = datosReserva.duracion * (datosReserva.tipoRecarga === 'Rápida' ? 12.5 : 8.75);
+    const costoServicios = datosReserva.serviciosAdicionales.length * 15;
+    const costoTotal = costoBase + costoServicios;
 
-📍 Cargador: ${chargerData?.name}
-👤 Propietario: ${datosReserva.propietario}
-🚗 Vehículo: ${datosReserva.marca} ${datosReserva.modelo} (${datosReserva.vehiculoPlaca})
-📅 Fecha: ${datosReserva.fecha} a las ${datosReserva.horaInicio}
-⏱️ Duración: ${datosReserva.duracion} horas
-🔌 Potencia: ${chargerData?.power}
-
-¡Te hemos enviado un email de confirmación!`);
+    // Agregar la reserva al contexto
+    agregarReserva({
+      cargadorId: chargerData?.id || 'unknown',
+      cargadorNombre: chargerData?.name || 'Cargador desconocido',
+      propietario: datosReserva.propietario,
+      telefono: datosReserva.telefono,
+      email: datosReserva.email,
+      vehiculoPlaca: datosReserva.vehiculoPlaca,
+      marca: datosReserva.marca,
+      modelo: datosReserva.modelo,
+      fecha: datosReserva.fecha,
+      horaInicio: datosReserva.horaInicio,
+      duracion: datosReserva.duracion,
+      tipoRecarga: datosReserva.tipoRecarga,
+      serviciosAdicionales: datosReserva.serviciosAdicionales,
+      costoTotal: costoTotal
+    });
     
     onClose();
   };

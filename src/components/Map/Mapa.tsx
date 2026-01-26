@@ -2,6 +2,7 @@ import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import { useEffect, useState } from 'react';
 import CuestionarioReserva from '../CuestionarioReserva.tsx';
+import { useReservas } from '../../context/ReservasContext.tsx';
 import './Mapa.css';
 
 // Interfaz para definir la estructura de un cargador
@@ -23,10 +24,18 @@ interface Reserva {
 }
 
 const Mapa = () => {
+  const { agregarReserva, obtenerReservasPorCargador } = useReservas();
   const [puntos, setPuntos] = useState<Cargador[]>([]);
   const [loading, setLoading] = useState(true);
-  const [mostrarReservaModal, setMostrarReservaModal] = useState(false);
+  const [mostrarFormularioReserva, setMostrarFormularioReserva] = useState(false);
   const [cargadorSeleccionado, setCargadorSeleccionado] = useState<Cargador | null>(null);
+  const [datosReservaRapida, setDatosReservaRapida] = useState({
+    modelo: '',
+    fecha: new Date().toISOString().split('T')[0],
+    duracion: 1,
+    tipoRecarga: 'Normal'
+  });
+  const [mostrarReservaModal, setMostrarReservaModal] = useState(false);
   const [reservaData, setReservaData] = useState<Reserva>({
     vehiculoPlaca: '',
     propietario: '',
@@ -39,12 +48,53 @@ const Mapa = () => {
 
   const handleReservar = (cargador: Cargador) => {
     setCargadorSeleccionado(cargador);
-    setMostrarReservaModal(true);
+    setMostrarFormularioReserva(true);
+  };
+
+  const calcularPrecio = () => {
+    const precioBase = datosReservaRapida.tipoRecarga === 'Rápida' ? 12.5 : 8.75;
+    return (precioBase * datosReservaRapida.duracion).toFixed(2);
+  };
+
+  const confirmarReservaRapida = () => {
+    if (!datosReservaRapida.modelo.trim()) {
+      alert('Por favor, ingresa el modelo del vehículo');
+      return;
+    }
+
+    const nombresPropietarios = ['Ana García', 'Carlos López', 'María Rodríguez', 'Juan Martínez', 'Laura Sánchez'];
+    const horasDisponibles = ['09:00', '10:00', '11:00', '12:00', '14:00', '15:00', '16:00', '17:00', '18:00'];
+    
+    agregarReserva({
+      cargadorId: cargadorSeleccionado!.id,
+      cargadorNombre: cargadorSeleccionado!.nombre,
+      propietario: nombresPropietarios[Math.floor(Math.random() * nombresPropietarios.length)],
+      telefono: `+34 ${Math.floor(Math.random() * 900 + 600)} ${Math.floor(Math.random() * 900 + 100)} ${Math.floor(Math.random() * 900 + 100)}`,
+      email: 'usuario@example.com',
+      vehiculoPlaca: `${String.fromCharCode(65 + Math.floor(Math.random() * 26))}${String.fromCharCode(65 + Math.floor(Math.random() * 26))}${String.fromCharCode(65 + Math.floor(Math.random() * 26))}-${Math.floor(Math.random() * 9000 + 1000)}`,
+      marca: datosReservaRapida.modelo.split(' ')[0] || 'Tesla',
+      modelo: datosReservaRapida.modelo.split(' ').slice(1).join(' ') || 'Model 3',
+      fecha: datosReservaRapida.fecha,
+      horaInicio: horasDisponibles[Math.floor(Math.random() * horasDisponibles.length)],
+      duracion: datosReservaRapida.duracion,
+      tipoRecarga: datosReservaRapida.tipoRecarga,
+      serviciosAdicionales: [],
+      costoTotal: parseFloat(calcularPrecio())
+    });
+
+    setMostrarFormularioReserva(false);
+    setDatosReservaRapida({ modelo: '', fecha: new Date().toISOString().split('T')[0], duracion: 1, tipoRecarga: 'Normal' });
   };
 
   const handleCloseModal = () => {
     setMostrarReservaModal(false);
     setCargadorSeleccionado(null);
+  };
+
+  const cerrarFormularioReserva = () => {
+    setMostrarFormularioReserva(false);
+    setCargadorSeleccionado(null);
+    setDatosReservaRapida({ modelo: '', fecha: new Date().toISOString().split('T')[0], duracion: 1, tipoRecarga: 'Normal' });
   };
 
   useEffect(() => {
@@ -245,10 +295,15 @@ const Mapa = () => {
                       borderRadius: '6px',
                       fontWeight: '600',
                       cursor: 'pointer',
-                      fontSize: '0.9rem'
+                      fontSize: '0.9rem',
+                      transition: 'all 0.3s ease'
                     }}
-                    onMouseOver={(e) => e.target.style.backgroundColor = '#059669'}
-                    onMouseOut={(e) => e.target.style.backgroundColor = 'var(--primary-color)'}
+                    onMouseOver={(e) => {
+                      e.target.style.backgroundColor = '#059669';
+                    }}
+                    onMouseOut={(e) => {
+                      e.target.style.backgroundColor = 'var(--primary-color)';
+                    }}
                   >
                     📅 Reservar ahora
                   </button>
@@ -259,6 +314,90 @@ const Mapa = () => {
         ))}
       </MapContainer>
       
+      {mostrarFormularioReserva && cargadorSeleccionado && (
+        <div className="formulario-reserva-overlay">
+          <div className="formulario-reserva-modal">
+            <div className="formulario-header">
+              <h3>⚡ Reservar Cargador</h3>
+              <button className="btn-close" onClick={cerrarFormularioReserva}>✕</button>
+            </div>
+            
+            <div className="cargador-info">
+              <h4>📍 {cargadorSeleccionado.nombre}</h4>
+              <p>⚡ {cargadorSeleccionado.potencia} • 🆔 ID: {cargadorSeleccionado.id}</p>
+            </div>
+
+            <div className="formulario-campos">
+              <div className="campo-grupo">
+                <label>🚗 Modelo del Vehículo *</label>
+                <input
+                  type="text"
+                  placeholder="Ej: Tesla Model 3, Nissan Leaf..."
+                  value={datosReservaRapida.modelo}
+                  onChange={(e) => setDatosReservaRapida({...datosReservaRapida, modelo: e.target.value})}
+                />
+              </div>
+
+              <div className="campo-grupo">
+                <label>📅 Fecha *</label>
+                <input
+                  type="date"
+                  value={datosReservaRapida.fecha}
+                  min={new Date().toISOString().split('T')[0]}
+                  onChange={(e) => setDatosReservaRapida({...datosReservaRapida, fecha: e.target.value})}
+                />
+              </div>
+
+              <div className="campo-grupo">
+                <label>⏱️ Duración (horas) *</label>
+                <select
+                  value={datosReservaRapida.duracion}
+                  onChange={(e) => setDatosReservaRapida({...datosReservaRapida, duracion: parseInt(e.target.value)})}
+                >
+                  <option value={1}>1 hora</option>
+                  <option value={2}>2 horas</option>
+                  <option value={3}>3 horas</option>
+                  <option value={4}>4 horas</option>
+                  <option value={6}>6 horas</option>
+                  <option value={8}>8 horas</option>
+                </select>
+              </div>
+
+              <div className="campo-grupo">
+                <label>⚡ Tipo de Recarga *</label>
+                <select
+                  value={datosReservaRapida.tipoRecarga}
+                  onChange={(e) => setDatosReservaRapida({...datosReservaRapida, tipoRecarga: e.target.value})}
+                >
+                  <option value="Normal">Normal (€8.75/hora)</option>
+                  <option value="Rápida">Rápida (€12.5/hora)</option>
+                </select>
+              </div>
+
+              <div className="precio-calculado">
+                <div className="precio-detalle">
+                  <span>Costo total estimado:</span>
+                  <span className="precio-valor">€{calcularPrecio()}</span>
+                </div>
+                <small>
+                  {datosReservaRapida.duracion} hora{datosReservaRapida.duracion > 1 ? 's' : ''} × 
+                  €{datosReservaRapida.tipoRecarga === 'Rápida' ? '12.5' : '8.75'}/hora
+                </small>
+              </div>
+            </div>
+
+            <div className="formulario-acciones">
+              <button className="btn-cancelar" onClick={cerrarFormularioReserva}>
+                Cancelar
+              </button>
+              <button className="btn-confirmar" onClick={confirmarReservaRapida}>
+                💳 Confirmar Reserva (€{calcularPrecio()})
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
       {mostrarReservaModal && cargadorSeleccionado && (
         <CuestionarioReserva 
           onClose={handleCloseModal} 
