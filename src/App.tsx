@@ -12,6 +12,16 @@ type ViewType = 'mapa' | 'dashboard' | 'vehiculos' | 'estadisticas';
 
 function App() {
   const [activeView, setActiveView] = useState<ViewType>('mapa');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  const toggleMobileMenu = () => {
+    setMobileMenuOpen(!mobileMenuOpen);
+  };
+
+  const handleViewChange = (view: ViewType) => {
+    setActiveView(view);
+    setMobileMenuOpen(false); // Cerrar menú en móvil después de seleccionar
+  };
 
   const renderMainContent = () => {
     switch (activeView) {
@@ -42,32 +52,42 @@ function App() {
   return (
     <ReservasProvider>
       <div className="dashboard-container">
+        {/* Botón de menú móvil */}
+        <button className="mobile-menu-toggle" onClick={toggleMobileMenu}>
+          <span className="hamburger-line"></span>
+          <span className="hamburger-line"></span>
+          <span className="hamburger-line"></span>
+        </button>
+
+        {/* Overlay para móvil */}
+        {mobileMenuOpen && <div className="mobile-overlay" onClick={() => setMobileMenuOpen(false)}></div>}
+
         {/* Barra Lateral Izquierda */}
-        <aside className="sidebar">
+        <aside className={`sidebar ${mobileMenuOpen ? 'mobile-open' : ''}`}>
           <div className="logo">⚡ VoltFleet</div>
           <nav>
             <ul>
               <li 
                 className={activeView === 'mapa' ? 'active' : ''}
-                onClick={() => setActiveView('mapa')}
+                onClick={() => handleViewChange('mapa')}
               >
                 📍 Mapa en vivo
               </li>
               <li 
                 className={activeView === 'dashboard' ? 'active' : ''}
-                onClick={() => setActiveView('dashboard')}
+                onClick={() => handleViewChange('dashboard')}
               >
                 📈 Dashboard
               </li>
               <li 
                 className={activeView === 'vehiculos' ? 'active' : ''}
-                onClick={() => setActiveView('vehiculos')}
+                onClick={() => handleViewChange('vehiculos')}
               >
                 🚗 Vehículos
               </li>
               <li 
                 className={activeView === 'estadisticas' ? 'active' : ''}
-                onClick={() => setActiveView('estadisticas')}
+                onClick={() => handleViewChange('estadisticas')}
               >
                 📈 Estadísticas
               </li>
@@ -76,16 +96,10 @@ function App() {
         </aside>
 
         <main className="main-content">
-          <header className="top-bar">
-            <div className="admin-info">
-              👤 Admin Console • Mapa
-            </div>
-          </header>
-          
           {renderMainContent()}
         </main>
 
-        {/* Panel Derecho */}
+        {/* Panel Derecho - Oculto en móvil */}
         <aside className="stats-panel">
           <Notificaciones />
         </aside>
