@@ -13,14 +13,6 @@ interface Cargador {
   disponible: boolean;
 }
 
-interface Reserva {
-  vehiculoPlaca: string;
-  propietario: string;
-  fecha: string;
-  hora: string;
-  duracion: number;
-}
-
 interface MapaProps {
   onReservar?: (cargador: Cargador) => void;
 }
@@ -28,6 +20,15 @@ interface MapaProps {
 const MapaInteractivo: React.FC<MapaProps> = ({ onReservar }) => {
   const [puntos, setPuntos] = useState<Cargador[]>([]);
   const [loading, setLoading] = useState(true);
+  const [mostrarReserva, setMostrarReserva] = useState(false);
+  const [cargadorSeleccionado, setCargadorSeleccionado] = useState<Cargador | null>(null);
+  const [reservaData, setReservaData] = useState({
+    propietario: '',
+    vehiculoPlaca: '',
+    fecha: '',
+    hora: '',
+    duracion: 1
+  });
   
   const centroValencia: [number, number] = [39.4697, -0.3774];
 
@@ -147,6 +148,25 @@ const MapaInteractivo: React.FC<MapaProps> = ({ onReservar }) => {
     if (onReservar) {
       onReservar(cargador);
     }
+  };
+
+  const cerrarReserva = () => {
+    setMostrarReserva(false);
+    setCargadorSeleccionado(null);
+    setReservaData({
+      propietario: '',
+      vehiculoPlaca: '',
+      fecha: '',
+      hora: '',
+      duracion: 1
+    });
+  };
+
+  const confirmarReserva = (e: React.FormEvent) => {
+    e.preventDefault();
+    // Lógica para confirmar la reserva
+    console.log('Reserva confirmada:', reservaData);
+    cerrarReserva();
   };
 
   if (loading) {

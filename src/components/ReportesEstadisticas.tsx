@@ -10,8 +10,6 @@ const ReportesEstadisticas: React.FC = () => {
 
   // Calcular estadísticas
   const totalReservas = reservas.length;
-  const reservasActivas = reservas.filter(r => r.estado === 'activa').length;
-  const reservasCompletadas = reservas.filter(r => r.estado === 'completada').length;
   const ingresosTotales = reservas
     .filter(r => r.estado === 'completada')
     .reduce((sum, r) => sum + r.costoTotal, 0);
@@ -50,12 +48,6 @@ const ReportesEstadisticas: React.FC = () => {
   }, {} as any);
 
   // Datos para gráficos (simulados)
-  const consumoEnergetico = [
-    { mes: 'Enero', kwh: 1250, ahorro: 340 },
-    { mes: 'Diciembre', kwh: 980, ahorro: 265 },
-    { mes: 'Noviembre', kwh: 1100, ahorro: 298 }
-  ];
-
   const usosPorDia = [
     { dia: 'Lun', reservas: 12 },
     { dia: 'Mar', reservas: 15 },

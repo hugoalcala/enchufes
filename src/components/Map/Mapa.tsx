@@ -15,16 +15,8 @@ interface Cargador {
   disponible: boolean;
 }
 
-interface Reserva {
-  vehiculoPlaca: string;
-  propietario: string;
-  fecha: string;
-  hora: string;
-  duracion: number;
-}
-
 const Mapa = () => {
-  const { agregarReserva, obtenerReservasPorCargador } = useReservas();
+  const { agregarReserva } = useReservas();
   const [puntos, setPuntos] = useState<Cargador[]>([]);
   const [loading, setLoading] = useState(true);
   const [mostrarFormularioReserva, setMostrarFormularioReserva] = useState(false);
@@ -36,13 +28,6 @@ const Mapa = () => {
     tipoRecarga: 'Normal'
   });
   const [mostrarReservaModal, setMostrarReservaModal] = useState(false);
-  const [reservaData, setReservaData] = useState<Reserva>({
-    vehiculoPlaca: '',
-    propietario: '',
-    fecha: '',
-    hora: '',
-    duracion: 1
-  });
   
   const centroValencia: [number, number] = [39.4697, -0.3774];
 
@@ -106,73 +91,97 @@ const Mapa = () => {
         id: '1',
         nombre: 'Plaza del Ayuntamiento',
         posicion: [39.4697, -0.3774],
-        potencia: '22 kW'
+        potencia: '22 kW',
+        tipo: 'Type 2',
+        disponible: true
       },
       {
         id: '2', 
         nombre: 'Ciudad de las Artes y las Ciencias',
         posicion: [39.4564, -0.3523],
-        potencia: '50 kW'
+        potencia: '50 kW',
+        tipo: 'CCS',
+        disponible: true
       },
       {
         id: '3',
         nombre: 'Estación Central Xàtiva',
         posicion: [39.4668, -0.3774],
-        potencia: '43 kW'
+        potencia: '43 kW',
+        tipo: 'CHAdeMO',
+        disponible: false
       },
       {
         id: '4',
         nombre: 'Puerto de Valencia',
         posicion: [39.4560, -0.3320],
-        potencia: '50 kW'
+        potencia: '50 kW',
+        tipo: 'CCS',
+        disponible: true
       },
       {
         id: '5',
         nombre: 'Universidad Politécnica',
         posicion: [39.4817, -0.3472],
-        potencia: '22 kW'
+        potencia: '22 kW',
+        tipo: 'Type 2',
+        disponible: true
       },
       {
         id: '6',
         nombre: 'Mercado Central',
         posicion: [39.4740, -0.3789],
-        potencia: '22 kW'
+        potencia: '22 kW',
+        tipo: 'Type 2',
+        disponible: true
       },
       {
         id: '7',
         nombre: 'Bioparc Valencia',
         posicion: [39.4785, -0.4103],
-        potencia: '43 kW'
+        potencia: '43 kW',
+        tipo: 'CHAdeMO',
+        disponible: true
       },
       {
         id: '8',
         nombre: 'Palau de la Música',
         posicion: [39.4805, -0.3755],
-        potencia: '22 kW'
+        potencia: '22 kW',
+        tipo: 'Type 2',
+        disponible: true
       },
       {
         id: '9',
         nombre: 'Playa de la Malvarrosa',
         posicion: [39.4838, -0.3244],
-        potencia: '50 kW'
+        potencia: '50 kW',
+        tipo: 'CCS',
+        disponible: true
       },
       {
         id: '10',
         nombre: 'Hospital La Fe',
         posicion: [39.4521, -0.3461],
-        potencia: '22 kW'
+        potencia: '22 kW',
+        tipo: 'Type 2',
+        disponible: true
       },
       {
         id: '11',
         nombre: 'Aeropuerto de Valencia',
         posicion: [39.4893, -0.4817],
-        potencia: '50 kW'
+        potencia: '50 kW',
+        tipo: 'CCS',
+        disponible: false
       },
       {
         id: '12',
         nombre: 'Jardines del Turia',
         posicion: [39.4755, -0.3640],
-        potencia: '22 kW'
+        potencia: '22 kW',
+        tipo: 'Type 2',
+        disponible: true
       }
     ];
 
@@ -299,10 +308,10 @@ const Mapa = () => {
                       transition: 'all 0.3s ease'
                     }}
                     onMouseOver={(e) => {
-                      e.target.style.backgroundColor = '#059669';
+                      (e.target as HTMLButtonElement).style.backgroundColor = '#059669';
                     }}
                     onMouseOut={(e) => {
-                      e.target.style.backgroundColor = 'var(--primary-color)';
+                      (e.target as HTMLButtonElement).style.backgroundColor = 'var(--primary-color)';
                     }}
                   >
                     📅 Reservar ahora

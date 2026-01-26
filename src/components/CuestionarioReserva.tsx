@@ -35,6 +35,7 @@ const CuestionarioReserva: React.FC<CuestionarioReservaProps> = ({ onClose, char
     tipoRecarga: 'completa',
     
     // Paso 4: Servicios Adicionales
+    serviciosAdicionales: [] as string[],
     notificaciones: true,
     recordatorio: true,
     seguro: false,
