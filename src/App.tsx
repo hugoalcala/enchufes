@@ -75,7 +75,6 @@ function App() {
 
       <main className="main-content">
         <header className="top-bar">
-          <input type="text" placeholder="Buscar cargador..." />
           <div className="admin-info">
             👤 Admin Console • {activeView.charAt(0).toUpperCase() + activeView.slice(1)}
           </div>
@@ -84,13 +83,9 @@ function App() {
         {renderMainContent()}
       </main>
 
-      {/* Panel Derecho: Resumen de Energía */}
+      {/* Panel Derecho: Notificaciones */}
       <aside className="stats-panel">
-        <Estadisticas />
-        
-        <div style={{ marginTop: '2rem' }}>
-          <Notificaciones />
-        </div>
+        <Notificaciones />
       </aside>
     </div>
   );
